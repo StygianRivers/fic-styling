@@ -15,6 +15,7 @@
 - test how long of a text message can be replaced before it starts to get messed up (check on mobile too)
 
 **To do: Python generator**
+- choose generic generation (no real-time transitions)
 - function to edit original message when shown it
 - try getting manual_var editing to work
 - typing indicators not getting appended in the correct order?

@@ -31,7 +31,7 @@
 }
 
 /* hides content that is replaced by targeted content */
-#workskin [name="fragment"]:target~.default {
+#workskin [name="fragment"]:target .default {
     display: none;
 }
 
