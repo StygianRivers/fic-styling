@@ -1,13 +1,19 @@
 Figured out:
 - randomizing enemies and enemy movesets
 - planning party movesets based on enemy
-- who heals protag first when he's low health
+- healing protag
 - changing persona
 - showing persona skills based on chosen persona
 - track if an enemy has already been downed this turn
+- supereffective attacks (both ways)
+- rakunda and tarunda debuffs on allies
 
 To figure out:
-- how to track protag healing
-- efficient tracking of supereffective moves (both ways)
+- sukunda? make work or replace
+- debuffing enemies
+- buffing (both ways)
+- SP tracking same way as healing?
+  - only lose SP when gaining HP?
+- track HP with `:target` 
 - ailments (both ways)
 - gimmick shadows

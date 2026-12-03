@@ -12,3 +12,5 @@ Planned
 - tutorial graphics
 - working music player
 - passcode hunt
+
+- Rock says ao3 doesn't accept comma-separated lists... need to expand all uses of `:is`?

@@ -81,3 +81,45 @@ Enemy with electric that's weak to wind or pierce: electric takes priority
 
 # Junpei
 Skills (after full moon)
+
+
+# Enemies
+
+Structured like
+<div class="enemy-turn turn-2">
+    <div class="muttering_tiara hidden">
+        <details class="hidden moveset-1 moveset-2 attack fire">
+            This is the enemy's second move, a fire attack.
+        </details>
+        <details class="hidden moveset-3 moveset-4 debuff rakunda">
+            This is the enemy's second move, Rakunda.
+        </details>
+    </div>
+    <div class="merciless_maya hidden">
+        <details class="hidden moveset-1 moveset-2 moveset-3 moveset-4 attack fire">
+            This is the enemy's second move, a fire attack.
+        </details>
+    </div>
+    <div class="cowardly_maya hidden">
+        <details class="hidden moveset-1 moveset-2 moveset-3 moveset-4 attack ice">
+            This is the enemy's second move, an ice attack.
+        </details>
+    </div>
+    <details class="hidden default end">
+        Next
+    </details>
+    <div class="hidden supereffective end">
+        Ow...
+    </div>
+</div>
+
+Muttering Tiara:
+Moveset 1 and 2: Agi, Rakunda, repeat
+Moveset 3 and 4: Rakunda, Agi, repeat
+
+Merciless Maya:
+All movesets: Agi, repeat
+
+Cowardly Maya:
+All movesets: Bufu, repeat
+

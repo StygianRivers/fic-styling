@@ -352,4 +352,3 @@ Copy the above rules and add :has(.heal[open]), and then a bunch of extra hit po
 .turn:has(.heal[open])... maybe it resets the battle damage fully? But I've spent all this time figuring out how to make the order of actions not matter, and now I can't figure out how to make it matter again without breaking everything else.
 
 Maybe it works more like, you take no damage when you would otherwise take damage, the next 3 times? But that's just going back to the exact same pile of rules that I'm trying to avoid having to copy.
-

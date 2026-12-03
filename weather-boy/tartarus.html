@@ -91,14 +91,15 @@ Shortened menu: you can choose to autoplay standard battle music and standard bo
         display: none;
     }
 
-    .assignment-log:has([open])~.hidden.choose-party,
+    .assignment-log:has([open])~.hidden.joining,
     .assignment-log:has([open])~.hidden.velvet-door,
-    .assignment-log:has([open])~.hidden.teleporter {
+    .assignment-log:has([open])~.hidden.teleporter,
+    .assignment-log:has([open])~.hidden.fuukacheck {
         display: block;
     }
 </style>
 
-<div class="hidden choose-party">
+<div class="hidden joining">
     <details class="hidden yukari-join">Yukari</details>
     <details class="hidden junpei-join">Junpei</details>
     <details class="hidden akihiko-join">Akihiko</details>
@@ -138,7 +139,18 @@ Shortened menu: you can choose to autoplay standard battle music and standard bo
     }
 
     /* add rule for every month, for as many tartarus trips as are carried out in that month (after the full moon operation) */
+
+    /* force fuukacheck when fuuka is there, so every trip after may */
+    :not(:is([name^="t1-"]:target, [name^="t2-"]:target, [name^="t3-"]:target, [name^="t4-"]:target, [name^="t5-"], [name^="t6-"]:target, [name^="t7-"]:target, [name^="t8-"]:target, [name^="t9-"])) .fuukacheck~* {
+        display: none;
+    }
 </style>
+
+<div class="hidden fuukacheck">
+    <details class="hidden june july august september october november december fuuka">
+        Check progress with Fuuka
+    </details>
+</div>
 
 <div class="hidden teleporter">
     <a class="hidden ">Every floor that has a teleporter, descending</a>

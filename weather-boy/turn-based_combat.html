@@ -1,23 +1,3 @@
-Turn based combat:
-Structured like
-<div class="battle">
-    <div class="enemy">
-        <div class="muttering_tiara hidden">You face the tiara.
-            <div class="moveset-1 hidden">
-                <div class="turn-1">This is the enemy's first move.</div>
-                <div class="turn-2">This is the enemy's second move.</div>
-            </div>
-            <div class="moveset-2 hidden">
-                <div class="turn-1">This is the enemy's first move.</div>
-                <div class="turn-2">This is the enemy's second move.</div>
-            </div>
-        </div>
-    </div>
-    <div class="party">
-
-    </div>
-</div>
-
 The moveset is picked based off the 4-point randomization technique: four movesets per enemy. Regular enemies' movesets don't change based on characters in the party. (I still need to figure out how to handle the gimmick shadows.)
 
 The enemy is picked based off 1. the current floor indication, and 2. randomization method #1. The randomizer tokens will have 4 enemy sequences of five enemies assigned to it, different configurations of the same enemies, with one being randomly picked based on the floor.
@@ -179,143 +159,144 @@ I'll try coding a single battle, on its own, without any state saving or randomi
 <div class="battle">
     You're facing an enemy! What will you do?
     <div class="turn turn-1">
-        <details class="defend">
-            <summary>Guard</summary>
-        </details>
-        <details class="weak attack">
-            <summary>Attack</summary>
-        </details>
-        <details class="personachoice">
-            <summary>Persona</summary>
-            <div class="persona-battle">Skills
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <div class="passive">
-                    <summary></summary>
+        <div class="myturn">
+            <details class="defend">
+                <summary>Guard</summary>
+            </details>
+            <details class="weak attack">
+                <summary>Attack</summary>
+            </details>
+            <details class="personachoice">
+                <summary>Persona</summary>
+                <div class="persona-battle">Skills
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
                 </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-            </div>
+        </div>
         </details>
     </div>
-    <div class="enemy">
+    <div class="enemy-turn">
         <div class="muttering_tiara hidden">
             <div class="moveset-1 hidden">
                 <div class="turn-1">This is the enemy's first move.</div>
-                <div class="turn-2">This is the enemy's second move.</div>
             </div>
         </div>
     </div>
@@ -383,652 +364,838 @@ I'll try coding a single battle, on its own, without any state saving or randomi
         </div>
     </div>
     <div class="turn turn-2">
-        <details class="defend">
-            <summary>Guard</summary>
-        </details>
-        <details class="weak attack">
-            <summary>Attack</summary>
-        </details>
-        <details class="personachoice">
-            <summary>Persona</summary>
-            <div class="persona-battle">Skills
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <div class="passive">
-                    <summary></summary>
+        <div class="myturn">
+            <details class="defend">
+                <summary>Guard</summary>
+            </details>
+            <details class="weak attack">
+                <summary>Attack</summary>
+            </details>
+            <details class="personachoice">
+                <summary>Persona</summary>
+                <div class="persona-battle">Skills
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill heal">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill attack">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill buff">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <details class="skill ailment">
+                        <summary></summary>
+                    </details>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
+                    <div class="passive">
+                        <summary></summary>
+                    </div>
                 </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
+            </details>
+        </div>
+        <div class="partyreport">
+            <div class="pm2">
+                <p class="attack">
+                    attacked the enemy!
+                <details class="all-out-attack">
+                    <summary>The enemy goes down! You run in for an all-out attack.</summary>
+                </details>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
             </div>
-        </details>
-    </div>
-    <div class="partyreport">
-        <div class="pm2">
-            <p class="attack">
-                attacked the enemy!
-            <details class="all-out-attack">
-                <summary>The enemy goes down! You run in for an all-out attack.</summary>
-            </details>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-        <div class="pm3">
-            <p class="attack">
-                attacked the enemy!
-            <details class="all-out-attack">
-                <summary>The enemy goes down! You run in for an all-out attack.</summary>
-            </details>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-        <div class="pm4">
-            <p class="attack">
-                attacked the enemy!
-            <details class="all-out-attack">
-                <summary>The enemy goes down! You run in for an all-out attack.</summary>
-            </details>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-    </div>
-    <div class="turn turn-3">
-        <details class="defend">
-            <summary>Guard</summary>
-        </details>
-        <details class="weak attack">
-            <summary>Attack</summary>
-        </details>
-        <details class="personachoice">
-            <summary>Persona</summary>
-            <div class="persona-battle">Skills
-                <details class="skill heal">
-                    <summary></summary>
+            <div class="pm3">
+                <p class="attack">
+                    attacked the enemy!
+                <details class="all-out-attack">
+                    <summary>The enemy goes down! You run in for an all-out attack.</summary>
                 </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill heal">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill attack">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill buff">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <details class="skill ailment">
-                    <summary></summary>
-                </details>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
-                <div class="passive">
-                    <summary></summary>
-                </div>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
             </div>
+            <div class="pm4">
+                <p class="attack">
+                    attacked the enemy!
+                <details class="all-out-attack">
+                    <summary>The enemy goes down! You run in for an all-out attack.</summary>
+                </details>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
+            </div>
+        </div>
+        <div class="turn turn-3">
+            <div class="myturn">
+                <details class="defend">
+                    <summary>Guard</summary>
+                </details>
+                <details class="weak attack">
+                    <summary>Attack</summary>
+                </details>
+                <details class="personachoice">
+                    <summary>Persona</summary>
+                    <div class="persona-battle">Skills
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill heal">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill attack">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill buff">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <details class="skill ailment">
+                            <summary></summary>
+                        </details>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                        <div class="passive">
+                            <summary></summary>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="partyreport">
+            <div class="pm2">
+                <p class="attack">
+                    attacked the enemy!
+                    <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
+            </div>
+            <div class="pm3">
+                <p class="attack">
+                    attacked the enemy!
+                    <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
+            </div>
+            <div class="pm4">
+                <p class="attack">
+                    attacked the enemy!
+                    <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
+                </p>
+                <p class="heal">
+                    healed
+                    <span class="heal-target">
+                    </span>
+                    .
+                </p>
+                <p class="ailed">
+                    inflicted the enemy with
+                    <span class="ailment"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="reward shuffle-time">
+    </div>
+
+    <div class="personamenu hidden">
+        <div class="bigpersonamenu hidden">Select your Persona</div>
+        <details class="persona orpheus hidden">
+            <summary>Orpheus</summary>
+        </details>
+        <details class="persona thanatos hidden">
+            <summary>Thanatos</summary>
         </details>
     </div>
-    <div class="partyreport">
-        <div class="pm2">
-            <p class="attack">
-                attacked the enemy!
-                <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-        <div class="pm3">
-            <p class="attack">
-                attacked the enemy!
-                <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-        <div class="pm4">
-            <p class="attack">
-                attacked the enemy!
-                <span class="all-out-attack">The enemy goes down! You run in for an all-out attack.</span>
-            </p>
-            <p class="heal">
-                healed
-                <span class="heal-target">
-                </span>
-                .
-            </p>
-            <p class="ailed">
-                inflicted the enemy with
-                <span class="ailment"></span>
-            </p>
-        </div>
-    </div>
-</div>
 
-<div class="reward shuffle-time">
-</div>
+    #workskin:has(.personachoice[open]) .personamenu {
+    display: block;
+    }
 
-<div class="personamenu hidden">
-    <div class="bigpersonamenu hidden">Select your Persona</div>
-    <details class="persona orpheus hidden">
-        <summary>Orpheus</summary>
-    </details>
-    <details class="persona thanatos hidden">
-        <summary>Thanatos</summary>
-    </details>
-</div>
+    #workskin .personachoice[open] > .summary {
+    visibility: hidden;
+    }
 
-#workskin:has(.personachoice[open]) .personamenu {
-display: block;
-}
+    #workskin .personachoice[open] > .summary::after {
+    content: "Back";
+    position: absolute;
+    }
 
-#workskin .personachoice[open] > .summary {
-visibility: hidden;
-}
+    #workskin:has(.orpheus[open]) .personamenu .orpheus {
+    display: block;
+    }
 
-#workskin .personachoice[open] > .summary::after {
-content: "Back";
-position: absolute;
-}
+    #workskin:has(.orpheus[open]) .persona-battle:nth-child(1 of .heal)::after {
+    content: "Dia"
+    }
 
-#workskin:has(.orpheus[open]) .personamenu .orpheus {
-display: block;
-}
+    #workskin:has(.orpheus[open]) .persona-battle:nth-child(2 of .attack)::after {
+    content: "Bash"
+    }
 
-#workskin:has(.orpheus[open]) .persona-battle:nth-child(1 of .heal)::after {
-content: "Dia"
-}
+    #workskin:has(.orpheus[open]) .persona-battle:nth-child(3 of .attack)::after {
+    content: "Agi"
+    }
 
-#workskin:has(.orpheus[open]) .persona-battle:nth-child(2 of .attack)::after {
-content: "Bash"
-}
+    #workskin .persona[open] > summary {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    }
 
-#workskin:has(.orpheus[open]) .persona-battle:nth-child(3 of .attack)::after {
-content: "Agi"
-}
+    #workskin:has(.personachoice[open]):not(:has(.persona[open])) .bigpersonamenu, #workskin:not(:has(.persona[open]))
+    .personamenu .persona {
+    display: block;
+    }
 
-#workskin .persona[open] > summary {
-opacity: 0;
-position: absolute;
-top: 0;
-left: 0;
-}
+    #workskin .persona[open] {
+    display: block;
+    }
 
-#workskin:has(.personachoice[open]):not(:has(.persona[open])) .bigpersonamenu, #workskin:not(:has(.persona[open]))
-.personamenu .persona {
-display: block;
-}
+    #workskin:has(.personachoice[open]):has(.persona[open]) .persona {
+    width: 100%;
+    height: auto;
+    background: blue;
+    font-size: 8em;
+    }
 
-#workskin .persona[open] {
-display: block;
-}
+    #workskin .turn:is(.defend[open], .attack[open], .skill[open]) {
+    display: none;
+    }
 
-#workskin:has(.personachoice[open]):has(.persona[open]) .persona {
-width: 100%;
-height: auto;
-background: blue;
-font-size: 8em;
-}
+    #workskin .turn:is(.defend[open], .attack[open], .skill[open]) + .partyreport {
+    display: block;
+    }
 
-#workskin .turn:is(.defend[open], .attack[open], .skill[open]) {
-display: none;
-}
+    #workskin .turn-1:is(.defend[open], .attack[open], .skill[open]) ~ .turn-2 {
+    display: block;
+    }
 
-#workskin .turn:is(.defend[open], .attack[open], .skill[open]) + .partyreport {
-display: block;
-}
+    #workskin .turn:is(.defend[open], .attack[open], .skill[open]) ~ .turn:is(.defend[open], .attack[open], .skill[open]) +
+    .turn {
+    display: block;
+    }
 
-#workskin .turn-1:is(.defend[open], .attack[open], .skill[open]) ~ .turn-2 {
-display: block;
-}
+    #workskin .battle:where(.partyreport, .attack, .heal, .ailed) {
+    display: none;
+    }
 
-#workskin .turn:is(.defend[open], .attack[open], .skill[open]) ~ .turn:is(.defend[open], .attack[open], .skill[open]) +
-.turn {
-display: block;
-}
+    #workskin .battle:has(.turn .attack[open] ~ .turn .attack[open] ~ .turn .attack[open]) {
+    display: none;
+    }
 
-#workskin .battle:where(.partyreport, .attack, .heal, .ailed) {
-display: none;
-}
+    #workskin .battle:has(.turn .attack[open] ~ .turn .attack[open] ~ .turn .attack[open]) > .victory {
+    display: block;
+    }
 
-#workskin .battle:has(.turn .attack[open] ~ .turn .attack[open] ~ .turn .attack[open]) {
-display: none;
-}
+    <!-- attack is 1 point, weak is 2 points, all out attack is 4 points -->
+    <!-- if 5 attack points are needed to kill -->
+    #workskin .battle:has(:is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], .turn .weak[open], .turn .attack[open])) > .victory {
+    display: block;
+    }
 
-#workskin .battle:has(.turn .attack[open] ~ .turn .attack[open] ~ .turn .attack[open]) > .victory {
-display: block;
-}
+    <!-- if 12 attack points are needed to kill -->
+    #workskin .battle:has(:is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], .turn .weak[open], .turn .attack[open]):is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]))) > .victory {
+    display: block;
+    }
 
-<!-- attack is 1 point, weak is 2 points, all out attack is 4 points -->
-<!-- if 5 attack points are needed to kill -->
-#workskin .battle:has(:is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], .turn .weak[open], .turn .attack[open])) > .victory {
-display: block;
-}
-
-<!-- if 12 attack points are needed to kill -->
-#workskin .battle:has(:is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], .turn .weak[open], .turn .attack[open]):is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open])) ~ :is(.turn .all-out-attack[open], :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]) ~ :is(.turn .attack[open] ~ .turn .attack[open], .turn .weak[open]))) > .victory {
-display: block;
-}
-
-<!-- points needed to kill are determined by party members, config, enemy, and turn. Turn 1 the enemy is always full health. If you have party members, the enemy's health will decrease over the course of turns, dependent on what moves the party members choose and how effective they are against it. 
+    <!-- points needed to kill are determined by party members, config, enemy, and turn. Turn 1 the enemy is always full health. If you have party members, the enemy's health will decrease over the course of turns, dependent on what moves the party members choose and how effective they are against it. 
 Party moveset is predetermined per party member per enemy (changes permanently when Fuuka joins the party) -->
 
 
-<!--track SP between battles-->
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18 {
-display: block;
-}
+    <!--track SP between battles-->
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
-:has(.mcsp18[open]):has(turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
+    :has(.mcsp18[open]):has(turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18,
-:has(.mcsp18[open]):has(turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18,
+    :has(.mcsp18[open]):has(turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp18 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp16 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp14 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp18[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp16[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp14[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp12[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp18[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp16[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp14[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp12[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp18[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp16[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp14[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
-:has(.mcsp12[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp18[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp16[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp14[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12,
+    :has(.mcsp12[open])has:(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp12 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp10 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp8 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp6 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2 {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2 {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
-:has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4,
+    :has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp4 {
+    display: none;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
-:has(.mcsp2[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp {
-display: block;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp,
+    :has(.mcsp2[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mc_out_of_sp {
+    display: block;
+    }
 
-battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
-:has(.mcsp2[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2 {
-display: none;
-}
+    battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp18[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp16[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp14[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp12[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp10[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp8[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp6[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp4[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2,
+    :has(.mcsp2[open]) battle:has(.turn:has(.skill[open]) ~ .turn:has(.skill[open])) .mcsp2 {
+    display: none;
+    }
+
+    <!-- super effective calculations -->
+
+    #workskin .enemy-turn:has([open]) .default {
+    display: block;
+    }
+
+    #workskin:has(.orpheus[open]) .enemy-turn:has(.curse[open]) .supereffective {
+    display: block;
+    }
+
+    #workskin:has(.orpheus[open]) .enemy-turn:has(.curse[open]) .default {
+    display: none;
+    }
+
+    Structured like
+    <div class="enemy-turn turn-2">
+        <div class="muttering_tiara hidden">
+            <details class="hidden moveset-1 moveset-2 attack fire">
+                This is the enemy's second move, a fire attack.
+            </details>
+            <details class="hidden moveset-3 moveset-4 debuff rakunda">
+                This is the enemy's second move, Rakunda.
+            </details>
+        </div>
+        <div class="merciless_maya hidden">
+            <details class="hidden moveset-1 moveset-2 moveset-3 moveset-4 attack fire">
+                This is the enemy's second move, a fire attack.
+            </details>
+        </div>
+        <div class="cowardly_maya hidden">
+            <details class="hidden moveset-1 moveset-2 moveset-3 moveset-4 attack ice">
+                This is the enemy's second move, an ice attack.
+            </details>
+        </div>
+        <details class="hidden default end">
+            Next
+        </details>
+        <details class="hidden supereffective end">
+            Ow...
+        </details>
+    </div>
+
+    #workskin .enemy-turn:has(.end[open]) {
+    display: none;
+    }
+
+    These Maya only have one active skill, so their every moveset is the same. (mix up with normal (strike) attacks?)
+
+    Whoever it targets with Rakunda guards the next turn and takes the same amount of damage as a normal attack. If it's the MC and the reader chooses not to guard, the hit is super effective.
+
+    #workskin .enemy-turn:has(.rakunda[open]) ~ .enemy-turn:has(.attack[open]) .supereffective {
+    display: block;
+    }
+
+    #workskin .enemy-turn:has(.rakunda[open]) ~ .enemy-turn:has(.attack[open]) .default {
+    display: none;
+    }
+
+    <!-- when inflicted with attack debuff, hide the attack details and replace with a greyed out non-details element for one turn -->
+    #workskin .enemy-turn:has(.tarunda[open]) + .turn .attack-alt {
+    display: block;
+    }
+
+    #workskin .enemy-turn:has(.tarunda[open]) + .turn .attack {
+    display: none;
+    }
+
+    <!-- single target skills in a bigger party-->
+    <!-- 2 party members -->
+    #workskin:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))) :has(.tarunda[open]):nth-child(odd of .enemy-turn) ~ .myturn .attack-alt {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))) :has(.tarunda[open]):nth-child(odd of .enemy-turn) ~ .myturn .attack {
+    display: none;
+    }
+
+    #workskin:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))) :has(.tarunda[open]):nth-child(even of .enemy-turn) ~ .party-report .intercept.noheal {
+    display: block;
+    }
+
+    <!-- if MC is low health and Fuuka is there and Yukari or Ken or Akihiko is the second party member, they heal him -->
+    #workskin:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))):has(:is(.yukari-join[open], .ken-join[open], .akihiko-join[open])):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .intercept.heal {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))):has(:is(.yukari-join[open], .ken-join[open], .akihiko-join[open])):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .intercept.heal ~ .noheal {
+    display: none;
+    }
+
+    <div class="hidden partyreport">
+        <div class="hidden pm2">
+            <details class="hidden attack">
+                attacked the enemy!
+                <details class="hidden all-out-attack">
+                    The enemy goes down! You run in for an all-out attack.
+                </details>
+            </details>
+            <details class="hidden heal">
+                healed the party.
+            </details>
+            <details class="hidden ailed">
+                inflicted the enemy with
+                <span class="ailment"></span>
+            </details>
+            <details class="hidden intercept heal">
+                healed the party!
+            </details>
+            <details class="hidden intercept noheal">
+                put up their guard!
+            </details>
+        </div>
+    </div>
+
+    <!-- 3 party members -->
+    #workskin:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) :has(.tarunda[open]):nth-child(3n+1 of .enemy-turn) ~ .myturn .attack-alt {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) :has(.tarunda[open]):nth-child(3n+1 of .enemy-turn) ~ .myturn .attack {
+    display: none;
+    }
+
+    #workskin:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) :has(.tarunda[open]):nth-child(3n+2 of .enemy-turn) ~ .party-report .pm2 .intercept.noheal {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) :has(.tarunda[open]):nth-child(3n+3 of .enemy-turn) ~ .party-report .pm3 .intercept.noheal {
+    display: block;
+    }
+
+    <!-- if MC is low health and Fuuka is there and Yukari or Ken or Akihiko is the second party member, they heal him -->
+    #workskin:has(.yukari-join[open]):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .intercept.heal {
+    display: block;
+    }
+
+    #workskin:not(:has(.yukari-join[open])):not(:has(.junpei-join[open])):not(:has(.ken-join[open])):has(.akihiko-join[open]):not(:has(.joining :nth-child(3 of [open]))):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm2 .intercept.heal {
+    display: block;
+    }
+
+    #workskin:not(:has(.yukari-join[open])):not(:has(.junpei-join[open])):not(:has(.akihiko-join[open])):not(:has(.mitsuru-join[open])):not(:has(.aegis-join[open])):not(:has(.koromaru-join[open])):has(.ken-join[open]):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm2 .intercept.heal {
+    display: block;
+    }
+
+    <!-- if MC is low health and Fuuka is there and Ken or Akihiko is the third party member, they heal him -->
+    #workskin:not(:has(.yukari-join[open)):has(.junpei-join[open]):has(.akihiko-join[open]):not(:has(.ken-join[open])):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm3 .intercept.heal {
+    display: block;
+    }
+
+    #workskin:has(.ken-join[open]):not(:has(.shinjiro-join[open])):has(:nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm3 .intercept.heal {
+    display: block;
+    }
+
+    #workskin:not(:has(.yukari-join[open])):has(.ken-join[open]):has(.shinjiro-join[open]):has(.joining :nth-child(3 of [open])):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm3 .intercept.heal {
+    display: block;
+    }
+
+    <!-- 4 party members -->
+    #workskin:has(.joining :nth-child(3 of [open])) :has(.tarunda[open]):nth-child(3n+1 of .enemy-turn) ~ .myturn .attack-alt {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(3 of [open])) :has(.tarunda[open]):nth-child(3n+1 of .enemy-turn) ~ .myturn .attack {
+    display: none;
+    }
+
+    #workskin:has(.joining :nth-child(3 of [open])) :has(.tarunda[open]):nth-child(3n+2 of .enemy-turn) ~ .party-report .pm2 .intercept.noheal {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(3 of [open])) :has(.tarunda[open]):nth-child(3n+3 of .enemy-turn) ~ .party-report .pm3 .intercept.noheal {
+    display: block;
+    }
+
+    #workskin:has(.joining :nth-child(3 of [open])) :has(.tarunda[open]):nth-child(3n+4 of .enemy-turn) ~ .party-report .pm4 .intercept.noheal {
+    display: block;
+    }
+
+    <!-- if MC is low health and Fuuka is there and Ken is the fourth party member, he heals him -->
+    #workskin:not(:has(.yukari-join[open)):has(.ken-join[open]):not(:has(.shinjiro-join[open])):has(.joining :nth-child(3 of [open])):has(.fuuka[open]) [name*="lowhealth"]:target .party-report .pm4 .intercept.heal {
+    display: block;
+    }
