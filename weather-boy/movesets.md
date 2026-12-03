@@ -67,12 +67,12 @@ Turn 26: Sukunda
 Turn 27: Garu
 
 Enemy weak to wind
-Turn 1: Garu(la)(dyne) + 1 more: Garu(la)(dyne)
+Turn 1: Garu(la)(dyne) +
 Turn 2: Sukunda
-Turn 3: Garu(la)(dyne) + 1 more: Garu(la)(dyne)
-Turn 4: Garu(la)(dyne) + 1 more: Garu(la)(dyne)
+Turn 3: Garu(la)(dyne) +
+Turn 4: Garu(la)(dyne) +
 Turn 5: Sukunda
-Turn 6: Garu(la)(dyne) + 1 more: Garu(la)(dyne)
+Turn 6: Garu(la)(dyne) +
 It should be dead by turn 4, but in the unlikely case that Yukari needs to spend half her turns healing, she should have 6 programmed turns.
 
 Enemy weak to pierce: above, but replace all garu with bow shots

@@ -21,6 +21,7 @@ sticky pop-up **menu**
   - if the date is both in a past chapter and noteworthy, add a link displaying as a 'memory' that links back to the written out event. would help returning readers catch up if they don't remember some events
 - maybe don't leave out system submenu. maybe add system functionality in the form of picking background music at any time
   - except when in Tartarus (entire Dark Hour if it's possible to section that off subtly). music player dead
+    - entering the Dark Hour: Graphic of a clock one second before midnight, and if you click on it, it ticks over to midnight and the graphic collapses into another scene? sectioning off the Dark Hour effectively
   - music player graphic
   - 'loop' checkbox
     - have the reader pick loop or no loop before making the music options clickable, have different audio elements available depending on their choice
@@ -38,6 +39,7 @@ sticky pop-up **menu**
   - no custom background images
     - no images, only image descriptions where relevant
   - turn off work skin entirely
+    - 'are you sure?' confirmation button, because if they turn it off accidentally and turn it back on they'd need to configure all the settings again
   - 'send developer feedback' that just links you to the comments
   - tutorial page where you can re-read all tutorials
 
@@ -50,10 +52,10 @@ TUTORIAL
 In chapter-by-chapter reading mode, the settings that would be reset by refreshing the page will instead be maintained if you use the above buttons to navigate to the next chapter.
 
 TUTORIAL
-If your screen reader is willing to work with pseudoelements, and you're willing to navigate the clunky keyboard, you can make use of the custom name input feature. If not, simply skip to the main content with the default name input.
+If your screen reader is willing to work with pseudoelements, and you're willing to navigate the clunky keyboard, you can make use of the custom name input feature. If not, simply skip to the main content, with the default name input.
 
 TUTORIAL
-Refreshing the page resets the name input. When using a custom name, it's recommended to read this fic in Entire Work mode to avoid having to re-enter your name.
+Refreshing the page resets the name input. When using a custom name, it's recommended to read this fic in Entire Work mode to avoid having to re-enter your name every chapter.
 
 TUTORIAL
 Click on the arrow on the left side of your screen to access the menu.
@@ -62,10 +64,10 @@ MUSIC 1/3
 'Autoplay' will start playing ambient songs as you navigate the page. It's turned off by default. If do you want music, but more direct control over it, you can find your available music in the system menu. 
 
 MUSIC 2/3
-Press pause on the music player before navigating to the next or previous song, to prevent the songs from overlapping.
+Press pause on the music player before navigating to the next or previous song to prevent the songs from overlapping.
 
 MUSIC 3/3
-You will unlock more songs throughout the course of the fic. Don't forget to click the button to download them to your music player. 
+You will unlock more songs throughout the course of the fic. Don't forget to click the buttons displayed at those points to upload them to your music player. 
 
 COMBAT
 In combat, you control only your own player character, while other characters act on their own. You will not natively be able to see the enemy status, your own status, or your teammates' status.
@@ -103,19 +105,19 @@ COMPENDIUM
 Now that you have some Personas registered in the Persona Compendium, you may summon them at will. You'll only need to pay a small tribute in return.
 
 SOCIAL LINKS
-Occasionally, you may form a bond of a very special kind. This 'social link' increases the power of your fused Personas, and may come with additional benefits in the future. 
+Occasionally, you may form a bond of a very special kind. This 'social link' increases the power of your fused Personas, and may come with additional benefits at higher ranks. 
 
 THE REAPER
 Run, and pray it does not catch you.
 
 
-Any non-Makoto interlude chapter(make them chapters not just sections): menu does not appear in that chapter (unless reading in full work mode)(full work mode readers will have to just deal with the menu not matching canon if they're too lazy to press any of the buttons)(what if they refresh the page though?) 
+Any non-Makoto interlude chapter(make them chapters not just sections): menu does not appear in that chapter (unless reading in full work mode) 
 - music does not autoplay either even if the reader picked that option before
-- put an update-menu button of some kind at the very start of the fic and put the update it causes as a default in every chapter after one. Then if it's *not* active, which indicates a reader in full work mode who either hasn't been pressing buttons or refreshed the page, throw up an ERROR in the menu rather than any incorrect data. Still same font as the details list.
+- put an update-menu button of some kind at the very start of the fic and put the update it causes as a default in every chapter after one. Then if it's *not* active, which indicates a reader in full work mode who either hasn't been pressing buttons or refreshed the page, throw up an ERROR in the menu rather than any incorrect data. Still same font as the menus's details list.
 
 Epilogue:
 - menu is there (more indication that POV is still (partially) Makoto's)
-- when opening the menu, all you get is an ERROR (selector: :has(#chapter-[epiloguenumber]) AND :has(#chapter-1) .last-stat-change (The Universe added? Full work readers would not get the chance to see the other cards disappear before they see the error, but chapter-by-chapter readers would))
+- when opening the menu, all you get is an ERROR (for entire work readers, selector: :has(#chapter-[epiloguenumber]) AND :has(#chapter-1) .last-stat-change (The Universe added? Full work readers would not get the chance to see the other cards disappear before they see the error, but chapter-by-chapter readers would))
 
 Known issue to figure out: ao3 broke sticky by limiting overflow-y?
 
@@ -126,12 +128,14 @@ Most things are added to the base state after every chapter - if I give the opti
 
 State changes that are optional are different. If these are selected in a chapter, they should carry over to the next, even when reading chapter-by-chapter.
   - fic-wide graphic content hidden
+    - this shouldn't need to be fic-wide, actually, but 'graphic content hidden' per chapter should be saved as a state when going to and coming back from tartarus
   - last played song (to default to in system menu)
+    - the 'looping' option doesn't need to be saved, that's not a hardship to re-check, because you'll be in that menu anyway if you want to start the music again
+    - this might be too much effort for too little reward
   - autoplay on/off
   - screenreader status
-  - reduced motion on/off
-  - all images/no images/no background images
   - consider offering music descriptions for Deaf readers
+    - just make this a details under each piece of music rather than a toggled option
   How many possible combinations this would result in depends on the number of songs available.
 
   Modular Tartarus is its own whole thing.
@@ -142,7 +146,7 @@ State changes that are optional are different. If these are selected in a chapte
   Bad mood #bm
   Bloodlust (bored or angry) #bloodlust
   With Akihiko #aki
-  With Fuuka (starting June) #fuuka
+  With Fuuka (starting June) #fuuka (not necessary, Fuuka will come on every trip after she joins)
   Without Mitsuru (starting June) #nomitsu
   With Aegis (starting July) #aegis
   With Koromaru (starting August) #koro
@@ -202,6 +206,7 @@ I think, when arriving in the Tartarus chapter... I think it takes the trip numb
 
 At the end of the chapter, when reading chapter by chapter: fake next chapter buttons to keep the settings save states, of course, but also fake previous chapter buttons that do that same in case the reader wants to glance back real quick.
 
+First of all: see if I can hide the Go to Tartarus link from readers whose browsers and/or screen readers don't process pseudoelements correctly(by making the link text a pseudoelement). (If I can, do and explain to readers.) That thing is not going to be accessible without pseudoelements.
 
 Turn based combat:
 - random enemies
@@ -218,27 +223,33 @@ Turn based combat:
           - whenever you enter Tartarus after the first assignment, you get to pick a(ny) persona(s) of choice to add to your stock, for free. This is to fight with on that trip, specifically, and you can't use it for fusion.
             - your stock is 1 + number-of-finished-assignments
               - your stock is to fight with. you can hold an infinite amount of Personas for fusion purposes
+                - you should be able to view the list of personas collected that trip while in Tartarus 
           - could I change this? (yes, but I'd have to keep track of how full the stock is throughout the tartarus trip, and figure out a way for the reader to release the Personas they took with them at the start of Tartarus to make room)
+            - or I do an infinite stock for fighting, too, but you don't get to pick which Personas you get in your stock at the start of a trip 
+            - could I mix the stocks to be the same stock, if I just put the Velvet Room in the same chapter? it's not actually infinite, since there's only a limited number of Personas collectable in this fic
+              - the stock (persona submenu) holds all possible `persona` details, but they're hidden unless you have the has-[persona name] details open, which you would open by picking up that persona. That way I don't have to construct the list, I just have to show different parts of it.
+            - keeping track doesn't have to be hard if I can make the open details siblings. n sibling details open in the Persona menu, picking up n+1 persona gives the message that your stock is full, hides the rest of the screen, and shows you the list(including the one you're trying to pick) and prompts you to remove 1. When you click one to close the details, there are no longer n+1 details open, so the full-stock message goes away and you can see the rest of the screen again.
+              - no, those details wouldn't be open in the persona menu, necessarily. You pick them up from the velvet room or from shuffle time. would probably be too tough to make them siblings.
       - you can only summon Personas once you've completed the assignment in which they were used, therefore registering them, and slept a night or more on it. You can't use them in the same trip you register them
         - I could make it work otherwise with extra effort, but I don't care enough to. this seems fair to me
         - yen rewards won't show up before you complete the first assignment (because you can't use any of the money)
       - you do enter Tartarus with a fixed (but low) amount of money every time. 1000 yen? enough to summon one persona if you've previously registered it
   - card graphic?
 - compendium
-  - Elizabeths gives the reader an assignment whenever they enter the velvet room (in order, based on what assignment was completed last)
+  - Elizabeth gives the reader an assignment whenever they enter the velvet room (in order, based on what assignment was completed last)
     - pick fusions for the assignments
       - and their skills (could be custom)(should be custom, no revival or other things that will be useless in this battle system)(the explicitly fused assignment Personas can have predetermined inherited skills)
         - skills don't have to be visible while fusing, since there's no user choice involved in picking them
     - when completing a fusion assignment, all Personas involved will be registered in the compendium and can be summoned for money while in Tartarus or in the Velvet Room
       - the Velvet Room chapter needs to be in the Tartarus chapter to make this possible
-  - all your compendium personas, and all of your allies' Personas, level up several levels after every full moon (canonically they're gradually leveling up, but this way I only have to keep track of the month rather than an ever-rising number) (it's all for show, anyway, since the enemies don't get harder over time, at least at this point in development)
+  - all your assignment (fused) personas, and all of your allies' Personas, level up several levels after every full moon (canonically they're gradually leveling up, but this way I only have to keep track of the month rather than an ever-rising number) (it's all for show, anyway, since the enemies don't get harder over time, at least at this point in development)
 - graphic effects
   - ?
 - custom moves (with graphic support)
   - black out
 - figure out if and how the planned confidant perks will interact with this battle system
   - Play Dead means that you mechanically cannot lose - if you get knocked out, either your friends finish the job or, if they're forced to scatter, you just wake up later
-    - when you genuinely get knocked out and Play Dead activates, it's a mysterious[Elizabet's] voice that wakes you up, encouraging you and saying it's not yet your time
+    - when you genuinely get knocked out and Play Dead activates, it's a mysterious[Elizabeth's] voice that wakes you up, encouraging you and saying it's not yet your time
     - getting knocked out still means no shuffle time, though
 - predetermined movesets for every party member
   - determine special movesets for bosses with gimmicks to them
@@ -251,20 +262,21 @@ Turn based combat:
 - only MC can get ailed or 'knocked out'
   - pre-Solo Incident, 'knocked out' has him still awake and somewhat aware but unable to bring himself to get back up
   - code: whenever a party member deviates from their moveset to heal or cure MC, they're locked into attacking next turn
-    - whenever Fuuka tells the party to heal MC: Yukari will do it if she's in the party, else Ken will do it, else Akihiko will do it, else pm2 will use a healing item, if there are no healers and no healing items nothing happens
-    - whenever MC is ailed: Yukari will cure him, else pm2 will use a cure item, if no Yukari and no cure items the ailment will go away after 4 turns
-      - I guess to take items into Tartarus (in addition to finding/earning them in Tartarus) there's a pop up every time the reader enters Tartarus, telling them that they brought some items in and letting them select 3 of a bunch of different restoration items 
-        - once the third sibling `details` is opened, disappear the pop up
+    - whenever Fuuka tells the party to heal MC: Yukari will do it if she's in the party, else Ken will do it, else Akihiko will do it, if there are no healers nothing happens
+    - whenever MC is ailed: Yukari will cure him, if no Yukari and no cure items the ailment will go away after 4 turns
+      - no healing items in play - I can't figure out how to make that work reasonably, and I don't feel a strong need to
   - figure out if I'm smart enough to allow enemies to get ailed
     - if not, don't give the characters ailment skills or items
   - what's the point in MC having healing skills then?? figure this out 
     - (or: have Makoto think exactly that same thought throughout the fic.)
+    - healing himself, obviously
 - there are no revival items in play, though they exist and are used in lore
   - dwi
 - SP. there will be SP tracking.
   - again MC only, the party members will make sure they don't run out of SP themselves
   - amount of skills open per battle... how to most efficiently count that?
   - could add it to the end of the :target link and select it in the next battle with `[name$="SP30"]` (which selects any anchor that has that at the end, so I could use different anchors to keep the other save states, still)
+    - or expand_all corresponding to a button that's shown based on the SP amount left, where all SP `details` are equal priority so the one last in the layout takes priority(?)
   - if you have an SP recovery item in your inventory (chosen at the start of the trip) it's used automatically, you just have some more SP to spend, since you can't save it for another trip anyway
   - you should be able to ask Fuuka (after she joins) where your SP is at. She may not give you an exact number (a reader wouldn't know what to do with an exact number) but she'll give you a good idea and alert you if it's dangerously low.
   - health isn't preserved between battles like SP is probably
@@ -278,4 +290,63 @@ Turn based combat:
     - should be able to ask Fuuka to tell you the enemy weaknesses and skills, but it takes the rest of your turn
 - some occasional enemies have, instead of 4 movesets, 3 regular movesets and 1 moveset where they start the fight ailed (fear, confusion, or rage)
 - skills are selectable in the battle based on which Persona is active (empty, hidden skill slots overlapping, add a size and `content` label to the skill slots with the appropriate classes for the reader to pick from)
-- maybe at this point just warn users of older screen readers to stay away from the turn based combat entirely, with how much I seem to need to use pseudoelements without being able to use fallbacks because there is no appropriate default. They're not missing out on plot relevant information.
+- maybe at this point just warn users of older screen readers to stay away from the turn based combat entirely, with how much I seem to need to use pseudoelements without being able to use fallbacks because there is no appropriate default. They're not missing out on plot relevant information. 
+  - better: make the text of the Tartarus links pseudoelements, with no text in the links themselves. if they're not focusable without content in them, that would naturally filter out those screen readers and browsers that can't read pseudo elements.
+
+
+Tracking MC health
+This is for within a single battle. I'm going to claim that MC is healed by teammates in-between battles, so I don't have to keep track.
+
+First, I have to figure out how enemies target allies. Random would be nice, but I don't have that luxury. I can track how many members are in the party and deal damage to MC every [party number] turns?
+
+:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))) .battle:is(.turn-two, .turn-four, .turn-six, .turn-eight, .turn-ten, .turn-twelve, turn-fourteen) 
+:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) .battle:is(.turn-three, .turn-six, .turn-nine, .turn-twelve, .turn-fifteen) 
+:has(.joining :nth-child(3 of [open])) battle:is(.turn-four, .turn-eight, .turn-twelve)
+:not(:has(.joining [open])) .turn
+
+With these selectors, with only normal damage, MC would never get defeated as long as there is anyone else in the party (because on turn 15, the battle ends regardless). But there is also super effective damage to account for.
+
+:is(personas of a single affinity[open]) battle:is(enemy list of the same single affinity) .enemy-turn details.super-effective {
+  display: block;
+}
+
+.battle:has(:is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]))) .defeatmessage {
+  display: block;
+}
+
+But the above only works when Makoto's the only one being targeted. Or when a shadow only has AOE attacks. I'm forgetting to account for AOE attacks...
+
+I can double and triple and quadruple the length to account for extra party members, very simply, but that wouldn't account for the AOE attacks either.
+
+I guess I should get a list of enemies who do AOE attacks and use those as a selector. so: the default no-AOE doesn't specify any enemies, the following code is relying on specificity to work.
+
+One extra party member, half of enemy attacks are AOE, so four more hits added before downed:
+:has(.joining :nth-child(1 of [open])):not(:has(.joining :nth-child(2 of [open]))) .battle:has(list of enemies who have 50% aoe attacks):has(:is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]), :has(.guard[open]) .enemy-turn .super-effective[open]))) .defeatmessage {
+  display: block;
+} 
+
+Two extra party members, half of enemy attacks are AOE, so double hits before downed:
+:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) .battle:has(list of enemies who have 50% aoe attacks):has(:is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]))) .defeatmessage {
+  display: block;
+} 
+
+Three extra party members, half of enemy attacks are AOE, so triple hits before downed:
+:has(.joining :nth-child(2 of [open])):not(:has(.joining :nth-child(3 of [open]))) .battle:has(list of enemies who have 50% aoe attacks):has(:is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])), :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])), :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]))) .defeatmessage {
+  display: block;
+} 
+
+All attacks are AOE, so it's the same as when Makoto is the only one in the party (10HP):
+.battle:has(list of enemies who have all aoe attacks):has(:is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open])) ~ :is(.turn:has(.enemy-turn .super-effective[open]):not(:has(.guard[open])), .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]) ~ .turn:has(:is(.enemy-turn .attack[open]):has(.guard[open]) .enemy-turn .super-effective[open]))) .defeatmessage {
+  display: block;
+} 
+
+It's crowded and illegible, but I think this should work.
+
+So now what do I do about healing...?
+
+Copy the above rules and add :has(.heal[open]), and then a bunch of extra hit points? That seems like it would work, but I don't like that at all. That doesn't work well for multiple heals in one battle, either, making a new 5 of these rules for every iteration. 
+
+.turn:has(.heal[open])... maybe it resets the battle damage fully? But I've spent all this time figuring out how to make the order of actions not matter, and now I can't figure out how to make it matter again without breaking everything else.
+
+Maybe it works more like, you take no damage when you would otherwise take damage, the next 3 times? But that's just going back to the exact same pile of rules that I'm trying to avoid having to copy.
+
