@@ -5,11 +5,9 @@ Figured out:
 - changing persona
 - showing persona skills based on chosen persona
 - track if an enemy has already been downed this turn
-- assign party members to .pm2, .pm3, .pm4
 
 To figure out:
-- how to track protag low health
-  - depends on how many targets the shadows have to focus on, is the thing
+- how to track protag healing
 - efficient tracking of supereffective moves (both ways)
 - ailments (both ways)
 - gimmick shadows

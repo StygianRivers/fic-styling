@@ -72,14 +72,14 @@ You will unlock more songs throughout the course of the fic. Don't forget to cli
 COMBAT
 In combat, you control only your own player character, while other characters act on their own. You will not natively be able to see the enemy status, your own status, or your teammates' status.
 
-YOUR TURN
+YOUR TURN 1/3
 When it's your turn in combat, choose between three options: **Attack**, **Item**, or **Persona**.
 
-YOUR TURN
+YOUR TURN 2/3
 **Attack:** Attack with your melee weapon.
 **Item:** Use a consumable from your inventory.
 
-YOUR TURN
+YOUR TURN 3/3
 **Persona:** Summon a Persona from your stock.
 Through a Persona, you can use Skills to help your allies or hinder your enemies.
 
@@ -95,10 +95,10 @@ These skills are always active, and therefore not directly usable in combat. You
 SHUFFLE TIME
 After a successful combat, you'll receive a random card. These cards have various beneficial effects and will take effect immediately upon pick-up. 
 
-FUSION
+FUSION 1/2
 In the Velvet Room, you can fuse your gathered Personas into new, more powerful Personas. Talk to Elizabeth for more information on how to fuse. 
 
-FUSION
+FUSION 2/2
 Elizabeth has very exacting standards. If you don't fuse the Persona she requests before you leave Tartarus, she won't save any of your Personas gathered today in the Persona Compendium. Don't worry, though, you can always try again later.
 
 COMPENDIUM
@@ -117,7 +117,7 @@ Any non-Makoto interlude chapter(make them chapters not just sections): menu doe
 
 Epilogue:
 - menu is there (more indication that POV is still (partially) Makoto's)
-- when opening the menu, all you get is an ERROR (for entire work readers, selector: :has(#chapter-[epiloguenumber]) AND :has(#chapter-1) .last-stat-change (The Universe added? Full work readers would not get the chance to see the other cards disappear before they see the error, but chapter-by-chapter readers would))
+- when opening the menu, all you get is an ERROR (for entire work readers, selector: :has(#chapter-[epiloguenumber]) AND :has(#chapter-1) AND :has(.last-stat-change) (The Universe added? Full work readers would not get the chance to see the other cards disappear before they see the error, but chapter-by-chapter readers would))
 
 Known issue to figure out: ao3 broke sticky by limiting overflow-y?
 
@@ -140,6 +140,7 @@ State changes that are optional are different. If these are selected in a chapte
 
   Modular Tartarus is its own whole thing.
   The first one or two Tartarus trips are static, but once the tutorial is over, the Tartarus button shows up on every free night and is wholly optional. Link would change based on MC's mood, character development, and what characters can join them.
+  The first .consecutive Tartarus link after a :visited Tartarus link should be hidden and replaced by text complaining about being tired, if you try to choose to go to Tartarus. ()
 
   Rough draft:
   Base Tartarus (starting May - Mitsuru, Yukari, and Junpei - focused)
@@ -217,6 +218,7 @@ Turn based combat:
     - if a reward would give a persona, but reader already has that persona registered, they get money instead
     - money is used (only in that same Tartarus trip) to summon Personas to fuse. The amount is not communicated back to the main story or saved over multiple trips.
       - if I'm willing to make sure the shuffle times are all siblings and all have the same path to the money descendant, I could get more specific with amounts gathered. based on the number of sibling details open, Elizabeth could parrot the number back to you (finite only because you stop getting any money rewards after the number reaches 10,000)
+        - when you finish a floor (stairs or teleporter) the details you open logs the amount of money you gained on that floor, and then I can select siblings even between chapters? probably. chapterclass > .finalmoney
         - increments of 500? that's only 20 css rules and 20 matching html spans for Elizabeth to parrot it back to you
       - each persona summoning costs 1,000 yen
         - personas you gather and fuse in the velvet room are not the same as what you use in Tartarus. You can't pick up a Persona from shuffle time and start fighting with it
@@ -250,7 +252,7 @@ Turn based combat:
 - figure out if and how the planned confidant perks will interact with this battle system
   - Play Dead means that you mechanically cannot lose - if you get knocked out, either your friends finish the job or, if they're forced to scatter, you just wake up later
     - when you genuinely get knocked out and Play Dead activates, it's a mysterious[Elizabeth's] voice that wakes you up, encouraging you and saying it's not yet your time
-    - getting knocked out still means no shuffle time, though
+    - getting knocked out still means no shuffle time, though, and you get transported to the Tartarus lobby without any of the loot on that floor registering
 - predetermined movesets for every party member
   - determine special movesets for bosses with gimmicks to them
   - after determining movesets and determining which moveset would count for which enemy, I can calculate exactly how much health the enemy would lose based on who is in the party, not accounting for the reader input choices
@@ -276,13 +278,14 @@ Turn based combat:
   - again MC only, the party members will make sure they don't run out of SP themselves
   - amount of skills open per battle... how to most efficiently count that?
   - could add it to the end of the :target link and select it in the next battle with `[name$="SP30"]` (which selects any anchor that has that at the end, so I could use different anchors to keep the other save states, still)
-    - or expand_all corresponding to a button that's shown based on the SP amount left, where all SP `details` are equal priority so the one last in the layout takes priority(?)
   - if you have an SP recovery item in your inventory (chosen at the start of the trip) it's used automatically, you just have some more SP to spend, since you can't save it for another trip anyway
   - you should be able to ask Fuuka (after she joins) where your SP is at. She may not give you an exact number (a reader wouldn't know what to do with an exact number) but she'll give you a good idea and alert you if it's dangerously low.
   - health isn't preserved between battles like SP is probably
 - teleporter???
   - the teleporting action (as well as moving up a floor) should be jarring and disruptive as if refreshing the page. but do not refresh the page
+    - text disappears 1-2 seconds before the new text appears, like it's loading
 - when a reader is reading in entire work mode, they don't see the link that leads to the tartarus chapter, but instead a link that only has the anchor (so their page doesn't refresh at any point)
+  - doesn't work if I put Tartarus in another work
 - can I code buffs to matter?
 - should figure out exactly how much Guarding reduces damage, and how to code that
 - need to figure out enemy health tracking in detail

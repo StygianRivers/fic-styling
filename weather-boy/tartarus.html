@@ -1,0 +1,207 @@
+Link here links specifically to the entire work version
+
+Screen is taken up by a clock graphic that ticks over to midnight when hovered and collapses into the scene/first button (unless noimg/reduced motion)
+
+Shortened menu: you can choose to autoplay standard battle music and standard boss music in SYSTEM (opt-in)
+
+<style>
+    /* on which trips can you choose for Yukari to join the party? // do this for every character for every trip they come on */
+    [name^="t2-"]:target .yukari-join,
+    [name^="t3-"]:target .yukari-join {
+        display: block;
+    }
+
+    /* on which trips is Makoto angry? // do this for every mood (bloodlust, calm, angry, w/e makes a difference in prose) for every trip. Fully scripted trips don't link to this interactive page */
+    [name^="t2-"]:target .angry,
+    [name^="t6-"]:target .angry {
+        display: block;
+    }
+
+    [name^="t1-"]:target .t1 {
+        display: block;
+    }
+
+    .same_rule_for_every_trip_number {}
+
+    [name*="config1"]:target .entire-noimg-altgraph {
+        display: block;
+    }
+
+    .same_rule_for_every_config {}
+
+    [name*="stage-one"]:target .stage1 {
+        display: block;
+    }
+
+    .same_rule_for_every_assignment_stage {}
+</style>
+
+<div class="config-log">
+    <details class="hidden entire-noimg-altgraph">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden entire-noimg">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden entire-altgraph">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden noimg-altgraph">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden entire">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden noimg">
+        <summary>Check watch</summary>
+    </details>
+    <details class="hidden altgraph">
+        <summary>Check watch</summary>
+    </details>
+</div>
+
+<style>
+    .config-log:has([open]) {
+        display: none;
+    }
+
+    .config-log:has([open])~.hidden.assignment-log {
+        display: block;
+    }
+
+    :is([name*="stage-one"], [name*="stage-two"], [name*="stage-eight"]):target .nostage {
+        display: none;
+    }
+</style>
+
+<div class="hidden assignment-log">
+    <details class="hidden stage1">
+        <summary>Enter Tartarus</summary>
+    </details>
+    <details class="hidden stage2">
+        <summary>Enter Tartarus</summary>
+    </details>
+    <details class="nostage">
+        <summary>Enter Tartarus</summary>
+    </details>
+</div>
+
+<style>
+    .assignment-log:has([open]) {
+        display: none;
+    }
+
+    .assignment-log:has([open])~.hidden.choose-party,
+    .assignment-log:has([open])~.hidden.velvet-door,
+    .assignment-log:has([open])~.hidden.teleporter {
+        display: block;
+    }
+</style>
+
+<div class="hidden choose-party">
+    <details class="hidden yukari-join">Yukari</details>
+    <details class="hidden junpei-join">Junpei</details>
+    <details class="hidden akihiko-join">Akihiko</details>
+    <details class="hidden mitsuru-join">Mitsuru</details>
+    <details class="hidden aegis-join">Aegis</details>
+    <details class="hidden koromaru-join">Koromaru</details>
+    <details class="hidden ken-join">Ken</details>
+    <details class="hidden shinjiro-join">Shinjiro</details>
+</div>
+
+<style>
+    #workskin:has(.stage1[open]) .velvet-door .stage-one {
+        display: block;
+    }
+</style>
+
+<div class="hidden velvet-door">
+    <a class="hidden stage-zero" href=#velvet-room>Enter the Velvet Room</a>
+    <a class="hidden stage-one" href=#velvet-room-one>Enter the Velvet Room</a>
+    <a class="hidden stage-two" href=#velvet-room-two>Enter the Velvet Room</a>
+    <a class="hidden stage-eight" href=#velvet-room-eight>Enter the Velvet Room</a>
+</div>
+
+<style>
+    :is([name^="t2-"]:target, [name^="t3-"]:target, [name^="t4-"]:target, [name^="t5-"]:target) .april {
+        display: block;
+    }
+
+    :is([name^="t6-"]:target, [name^="t7-"]:target, [name^="t8-"]:target, [name^="t9-"]:target) .may,
+    :is([name^="t6-"]:target, [name^="t7-"]:target, [name^="t8-"]:target, [name^="t9-"]:target) .may~a {
+        display: block;
+    }
+
+    :is([name^="t10-"]:target, [name^="t11-"]:target, [name^="t12-"]:target, [name^="t13-"]:target) .june,
+    :is([name^="t10-"]:target, [name^="t11-"]:target, [name^="t12-"]:target, [name^="t13-"]:target) .june~a {
+        display: block;
+    }
+
+    /* add rule for every month, for as many tartarus trips as are carried out in that month (after the full moon operation) */
+</style>
+
+<div class="hidden teleporter">
+    <a class="hidden ">Every floor that has a teleporter, descending</a>
+    <a class="hidden april" href="#chapter-11">Floor 11</a>
+    <a class="hidden april" href="#chapter-5">Floor 5</a>
+</div>
+
+<div class="t1 tutorial">
+    <p>Argument about who gets to be the leader</p>
+    <div class="undefined joining">
+        <details class="hidden yukari-join">
+            <summary class="expand"></summary>
+        </details>
+        <details class="hidden junpei-join">
+            <summary class="expand"></summary>
+        </details>
+        <details class="expand_all">
+            <summary>Start climbing</summary>
+        </details>
+    </div>
+</div>
+
+<style>
+    #workskin:has(.entire-noimg-alt[open]) .leave .entire-noimg-altgraph {
+        display: block;
+    }
+
+    #worskin .same_rule_for_every_preferences_mix {}
+</style>
+
+<div class="leave">
+    <div class="hidden t1">
+        <div class="hidden stage1">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+        <div class="hidden stage2">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+        <div class="hidden stage3">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+    </div>
+    <div class="hidden t2">
+        <div class="hidden stage1">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+        <div class="hidden stage2">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+        <div class="hidden stage3">
+            <a class="hidden entire-noimg-altgraph" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-noimg" href="back to prose">Leave Tartarus</a>
+            <a class="hidden entire-altgraph" href="back to prose">Leave Tartarus</a>
+        </div>
+    </div>
+</div>

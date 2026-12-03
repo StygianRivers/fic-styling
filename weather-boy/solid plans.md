@@ -5,16 +5,7 @@ The Tartarus trip number is included in the link that takes you to Tartarus, and
 - what floors you can teleport to ('unlocked')
 - what mood Makoto or other party members are in
 - the party's level (HP and SP available)
-When arriving in Tartarus, the trip number carried over determines which `details` element is shown. The reader needs to click it to proceed. That element has the class expand_all, and hidden `details` elements under the same `undefined` parent that opens the relevant details for the trip. Those open details can then be used to determine the rest of the Tartarus content.
-
-# Example:
-<a name="trip12" href="archiveofourown.org/work/worknumber#t-12">Go to Tartarus</a>
-
-<a name="t-12"></a>
-<div class="undefined">
-<details class="t12 expand_all"><summary>You've arrived.</summary></details>
-<details class="june mitsuru_here akihiko_here junpei_here yukari_here fuukanavigator expand hidden"></details>
-</div>
+When arriving in Tartarus, the trip number carried over determines which `details` elements are shown. The reader needs to click them to proceed. Those open details can then be used to determine the rest of the Tartarus content.
 
 
 # GRAPHICAL
@@ -32,6 +23,8 @@ When you have the fusion materials necessary(all `details` of finding those Pers
 It costs 1,000 yen to summon a Persona. You start every trip with 1,000 yen in your inventory, and you can earn more money from Shuffle Time after you've completed your first assignment.
 
 Track the state of the compendium and the assignment number by naming the last assignment completed. Example: when you fuse King Frost, #kingfrost will be added to your navigation from then on. When you then fuse Kohryu, it will be changed to #kohryu.
+
+Elizabeth recounts tutorials when you select 'Talk' in the Velvet Room. There should be an option for "I can't see any of my fused Personas in the compendium!" (something went wrong with state saves) to which Elizabeth would go oh damn that's probably my bad, tell me which Persona you fused last and I'll update my records. At which point the reader gets to input a Persona name. Only valid Persona names get accepted as state changes. If the reader can't remember, they can always complain about it in the comments and I'll tell them which Persona they're describing.
 
 
 # PERSONA SUBMENU
@@ -198,15 +191,15 @@ Example: Black Out (escape this battle, don't gain shuffle time. The whole area 
 # ENEMIES
 The enemies encountered are based on 1. the current floor (latest `details` opened) and 2. RNG. Each floor has a series of 5 enemies, and there are 4 predetermined configurations that those enemies may appear in(based on the 4-point randomization method).
 
-#workskin:is(*:has(meta:last-of-type[content^='9']) *) .config-1 {
+#workskin:is(*:has(meta:last-of-type[content^='9']) *) .enemyconfig-1 {
 display: block;
 }
 
-#workskin:is(*:has(meta:last-of-type[content^='f']) *) .config-2 {
+#workskin:is(*:has(meta:last-of-type[content^='f']) *) .enemyconfig-2 {
 display: block;
 }
 
-The .config classes are assigned to a `details` opened near the start of the trip. It's then used to determine enemies via CSS:
+The .enemyconfig classes are assigned to a `details` opened near the start of the trip. It's then used to determine enemies via CSS:
 
 #workskin:has(.config-1[open]) .floor2[open] .battle:has(.muttering-tiara-1) {
 display: block;
@@ -271,7 +264,7 @@ All-out attack: 2 damage
     display: block;
 }
 
-In case the reader actively tries to drag out the fight, it will end after fifteen turns.
+In case the reader actively tries to drag out the fight, it will end after fifteen turns by a party member using their theurgy to destroy the enemy. Party members may comment on it afterwards.
 
 .battle:has(.turn-fifteen[open]) .partytheurgy, .battle:has(.turn-fifteen[open]) .victorymessage {
     display: block;
@@ -352,3 +345,4 @@ That's the base code for the MC losing. I can select how many party members he h
 
 and based on the amount of party members and AOE attacks, I just double or triple the hit count needed to down the MC.
 
+Any enemy can have up to 2 active skills, like is the case for Personas in P5X. So that really is no AOE, half AOE, or all AOE. 
